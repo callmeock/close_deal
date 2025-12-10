@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Close Deal - Color Theme Options</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+        }
+
+        .themes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .theme-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .theme-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 12px rgba(0,0,0,0.15);
+        }
+
+        .theme-title {
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .theme-subtitle {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 20px;
+        }
+
+        .color-palette {
+            margin-bottom: 24px;
+        }
+
+        .color-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .color-swatch {
+            flex: 1;
+            min-width: 80px;
+            height: 60px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.75em;
+            font-weight: 600;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .color-label {
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        .component-showcase {
+            border-top: 2px solid #eee;
+            padding-top: 20px;
+            margin-top: 20px;
+        }
+
+        .component-title {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #333;
+        }
+
+        .button {
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            font-size: 0.95em;
+            cursor: pointer;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            transition: all 0.2s;
+        }
+
+        .button-primary {
+            color: white;
+        }
+
+        .button-secondary {
+            background: transparent;
+            border: 2px solid;
+        }
+
+        .campaign-card {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .campaign-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.75em;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .campaign-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .campaign-discount {
+            font-size: 1.2em;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+            margin-bottom: 12px;
+            font-size: 0.95em;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: inherit;
+        }
+
+        .theme-description {
+            background: #f9f9f9;
+            padding: 16px;
+            border-radius: 8px;
+            margin-top: 16px;
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+
+        .theme-description strong {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        /* Theme 1: Trust & Action */
+        .theme-1 .theme-title { color: #1976D2; }
+        .theme-1 .color-primary { background: #1976D2; }
+        .theme-1 .color-secondary { background: #FF6B35; }
+        .theme-1 .color-success { background: #4CAF50; }
+        .theme-1 .color-warning { background: #FF9800; }
+        .theme-1 .color-error { background: #F44336; }
+        .theme-1 .color-neutral-50 { background: #FAFAFA; color: #333; }
+        .theme-1 .color-neutral-100 { background: #F5F5F5; color: #333; }
+        .theme-1 .color-neutral-500 { background: #9E9E9E; }
+        .theme-1 .color-neutral-900 { background: #212121; }
+        .theme-1 .button-primary { background: #1976D2; }
+        .theme-1 .button-secondary { border-color: #1976D2; color: #1976D2; }
+        .theme-1 .campaign-badge { background: #FF6B35; color: white; }
+        .theme-1 .campaign-discount { color: #1976D2; }
+        .theme-1 .input-field:focus { border-color: #1976D2; }
+
+        /* Theme 2: Energetic Discovery */
+        .theme-2 .theme-title { color: #FF6B35; }
+        .theme-2 .color-primary { background: #FF6B35; }
+        .theme-2 .color-secondary { background: #4ECDC4; }
+        .theme-2 .color-success { background: #95E1D3; }
+        .theme-2 .color-warning { background: #F7B801; }
+        .theme-2 .color-error { background: #E63946; }
+        .theme-2 .color-neutral-50 { background: #FAFAFA; color: #333; }
+        .theme-2 .color-neutral-100 { background: #F5F5F5; color: #333; }
+        .theme-2 .color-neutral-500 { background: #9E9E9E; }
+        .theme-2 .color-neutral-900 { background: #212121; }
+        .theme-2 .button-primary { background: #FF6B35; }
+        .theme-2 .button-secondary { border-color: #FF6B35; color: #FF6B35; }
+        .theme-2 .campaign-badge { background: #4ECDC4; color: white; }
+        .theme-2 .campaign-discount { color: #FF6B35; }
+        .theme-2 .input-field:focus { border-color: #FF6B35; }
+
+        /* Theme 3: Professional Savings */
+        .theme-3 .theme-title { color: #2E7D32; }
+        .theme-3 .color-primary { background: #2E7D32; }
+        .theme-3 .color-secondary { background: #0288D1; }
+        .theme-3 .color-success { background: #66BB6A; }
+        .theme-3 .color-warning { background: #FFA726; }
+        .theme-3 .color-error { background: #EF5350; }
+        .theme-3 .color-neutral-50 { background: #FAFAFA; color: #333; }
+        .theme-3 .color-neutral-100 { background: #F5F5F5; color: #333; }
+        .theme-3 .color-neutral-500 { background: #9E9E9E; }
+        .theme-3 .color-neutral-900 { background: #212121; }
+        .theme-3 .button-primary { background: #2E7D32; }
+        .theme-3 .button-secondary { border-color: #2E7D32; color: #2E7D32; }
+        .theme-3 .campaign-badge { background: #0288D1; color: white; }
+        .theme-3 .campaign-discount { color: #2E7D32; }
+        .theme-3 .input-field:focus { border-color: #2E7D32; }
+
+        /* Theme 4: Modern Deals */
+        .theme-4 .theme-title { color: #7B1FA2; }
+        .theme-4 .color-primary { background: #7B1FA2; }
+        .theme-4 .color-secondary { background: #FF6B35; }
+        .theme-4 .color-success { background: #4CAF50; }
+        .theme-4 .color-warning { background: #FFC107; }
+        .theme-4 .color-error { background: #E91E63; }
+        .theme-4 .color-neutral-50 { background: #FAFAFA; color: #333; }
+        .theme-4 .color-neutral-100 { background: #F5F5F5; color: #333; }
+        .theme-4 .color-neutral-500 { background: #9E9E9E; }
+        .theme-4 .color-neutral-900 { background: #212121; }
+        .theme-4 .button-primary { background: #7B1FA2; }
+        .theme-4 .button-secondary { border-color: #7B1FA2; color: #7B1FA2; }
+        .theme-4 .campaign-badge { background: #FF6B35; color: white; }
+        .theme-4 .campaign-discount { color: #7B1FA2; }
+        .theme-4 .input-field:focus { border-color: #7B1FA2; }
+
+        @media (max-width: 768px) {
+            .themes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Close Deal - Renk Tema Seçenekleri</h1>
+        
+        <div class="themes-grid">
+            <!-- Theme 1: Trust & Action -->
+            <div class="theme-card theme-1">
+                <div class="theme-title">Güven & Eylem</div>
+                <div class="theme-subtitle">Trust & Action</div>
+                
+                <div class="color-palette">
+                    <div class="color-row">
+                        <div>
+                            <div class="color-swatch color-primary">#1976D2</div>
+                            <div class="color-label">Primary</div>
+                        </div>
+                        <div>
+                            <div class="color-swatch color-secondary">#FF6B35</div>
+                            <div class="color-label">Secondary</div>
+                        </div>
+                    </div>
+                    <div class="color-row">
+                        <div>
+                            <div class="color-swatch color-success">#4CAF50</div>
+                            <div class="color-label">Success</div>
+                        </div>
+                        <div>
+                            <div class="color-swatch color-warning">#FF9800</div>
+                            <div class="color-label">Warning</div>
+                        </div>
+                        <div>
+                            <div class="color-swatch color-error">#F44336</div>
+                            <div class="color-label">Error</div>
+                        </div>
+                    </div>
+                    <div class="color-row">
+                        <div>
+                            <div class="color-swatch color-neutral-50">#FAFAFA</div>
+                            <div class="color-label">Bg Light</div>
+                        </div>
+                        <div>
+                            <div class="color-swatch color-neutral-100">#F5F5F5</div>
+                            <div class="color-label">Bg</div>
+                        </div>
+                        <div>
+                            <div class="color-swatch color-neutral-500">#9E9E9E</div>
+                            <div class="color-label">Text</div>
+                        </div>
+                        <div>
+                            <div class="color-swatch color-neutral-900">#212121</div>
+                            <div class="color-label">Text Dark</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="component-showcase">
+                    <div class="component-title">UI Components</div>
+                    
+                    <div>
+                        <button class="button button-primary">Kampanyaları Gör</button>
+                        <button class="button button-secondary">İptal</button>
+                    </div>
+
+                    <div class="campaign-card">
+                        <span class="campaign-badge">ÖZEL</span>
+                        <div class="campaign-title">Nike Ayakkabı İndirimi</div>
+                        <div style="font-size: 0.85em; color: #666; margin-top: 4px;">500m yakında</div>
+                        <div class="campaign-discount">%30 İndirim</div>
+                    </div>
+
+                    <input type="text" class="input-field" placeholder="Marka ara...">
+                </div>
+
+                <div class="theme-description">
+                    <strong>Kişilik:</strong> Güvenilir, profesyonel, eylem odaklı<br>
+                    <strong>En İyi Kullanım:</strong> Güven gerektiren finansal/ticari uygulamalar<br>
+                    <strong>Duygusal Etki:</strong> Güvenilir, profesyonel, kararlı
+                </div>
+            </div>
+
+            <!-- Theme 2: Energetic Discovery -->
+            <div class="theme-card theme-2">
+                <div class="theme-title">Enerjik Keşif</div>
+                <div class="theme-subtitle">Energetic Discovery</div>
+                
+                <div class="color-palette">
+                    <div class="color-row">
+                        <div>
+                            <div class="color-swatch color-primary">#FF6B35</div>
+                            <div class="color-label">Primary</div>
+                        </div>
+                        <div>
+                            <div class="color-swatch color-secondary">#4ECDC4</div>
+                            <div class="color-label">Secondary</div>
+                        </div>
+                    </div>
+                    <div class="color-row">
+                        <div>
+                            <div class="color-swatch color-success">#95E1D3</div>
+                            <div class="color-label">Success</div>
+                        </div>
+                        <div>
+                            <div class="color-swatch color-warning">#F7B801</div>
+                            <div class="color-label">Warning</div>
+                        </div>
+                        <div>
+                            <div class="color-swatch color-error">#E63946</div>
+                            <div class="color-label">Error</div>
+                        </div>
+                    </div>
+                    <div class="color-row">
+                        <div>
+                            <div class="color-swatch color-neutral-50">#FAFAFA</div>
+                            <div class="color-label">Bg Light</div>
+                        </div>
+                        <div>
+                            <div class="color-swatch color-neutral-100">#F5F5F5</div>
+                            <div class="color-label">Bg</div>
+                        </div>
+                        <div>
+                            <div class="color-swatch color-neutral-500">#9E9E9E</div>
+                            <div class="color-label">Text</div>
+                        </div>
+                        <div>
+                            <div class="color-swatch color-neutral-900">#212121</div>
+                            <div class="color-label">Text Dark</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="component-showcase">
+                    <div class="component-title">UI Components</div>
+                    
+                    <div>
+                        <button class="button button-primary">Kampanyaları Gör</button>
+                        <button class="button button-secondary">İptal</button>
+                    </div>
+
+                    <div class="campaign-card">
+                        <span class="campaign-badge">ÖZEL</span>
+                        <div class="campaign-title">Nike Ayakkabı İndirimi</div>
+                        <div style="font-size: 0.85em; color: #666; margin-top: 4px;">500m yakında</div>
+                        <div class="campaign-discount">%30 İndirim</div>
+                    </div>
+
+                    <input type="text" class="input-field" placeholder="Marka ara...">
+                </div>
+
+                <div class="theme-description">
+                    <strong>Kişilik:</strong> Enerjik, neşeli, keşif odaklı<br>
+                    <strong>En İyi Kullanım:</strong> Genç hedef kitle, eğlence/seyahat uygulamaları<br>
+                    <strong>Duygusal Etki:</strong> Heyecanlı, canlı, yaratıcı
+                </div>
+            </div>
+
+            <!-- Theme 3: Professional Savings -->
+            <div class="theme-card theme-3">
+                <div class="theme-title">Profesyonel Tasarruf</div>
+                <div class="theme-subtitle">Professional Savings</div>
+                
+                <div class="color-palette">
+                    <div class="color-row">
+                        <div>
+                            <div class="color-swatch color-primary">#2E7D32</div>
+                            <div class="color-label">Primary</div>
+                        </div>
+                        <div>
+                            <div class="color-swatch color-secondary">#0288D1</div>
+                            <div class="color-label">Secondary</div>
+                        </div>
+                    </div>
+                    <div class="color-row">
+                        <div>
+                            <div class="color-swatch color-success">#66BB6A</div>
+                            <div class="color-label">Success</div>
+                        </div>
+                        <div>
+                            <div class="color-swatch color-warning">#FFA726</div>
+                            <div class="color-label">Warning</div>
+                        </div>
+                        <div>
+                            <div class="color-swatch color-error">#EF5350</div>
+                            <div class="color-label">Error</div>
+                        </div>
+                    </div>
+                    <div class="color-row">
+                        <div>
+                            <div class="color-swatch color-neutral-50">#FAFAFA</div>
+                            <div class="color-label">Bg Light</div>
+                        </div>
+                        <div>
+                            <div class="color-swatch color-neutral-100">#F5F5F5</div>
+                            <div class="color-label">Bg</div>
+                        </div>
+                        <div>
+                            <div class="color-swatch color-neutral-500">#9E9E9E</div>
+                            <div class="color-label">Text</div>
+                        </div>
+                        <div>
+                            <div class="color-swatch color-neutral-900">#212121</div>
+                            <div class="color-label">Text Dark</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="component-showcase">
+                    <div class="component-title">UI Components</div>
+                    
+                    <div>
+                        <button class="button button-primary">Kampanyaları Gör</button>
+                        <button class="button button-secondary">İptal</button>
+                    </div>
+
+                    <div class="campaign-card">
+                        <span class="campaign-badge">ÖZEL</span>
+                        <div class="campaign-title">Nike Ayakkabı İndirimi</div>
+                        <div style="font-size: 0.85em; color: #666; margin-top: 4px;">500m yakında</div>
+                        <div class="campaign-discount">%30 İndirim</div>
+                    </div>
+
+                    <input type="text" class="input-field" placeholder="Marka ara...">
+                </div>
+
+                <div class="theme-description">
+                    <strong>Kişilik:</strong> Güvenilir, sakin, tasarruf odaklı<br>
+                    <strong>En İyi Kullanım:</strong> Finansal uygulamalar, tasarruf odaklı servisler<br>
+                    <strong>Duygusal Etki:</strong> Güvenilir, sakin, bilinçli
+                </div>
+            </div>
+
+            <!-- Theme 4: Modern Deals -->
+            <div class="theme-card theme-4">
+                <div class="theme-title">Modern Fırsatlar</div>
+                <div class="theme-subtitle">Modern Deals</div>
+                
+                <div class="color-palette">
+                    <div class="color-row">
+                        <div>
+                            <div class="color-swatch color-primary">#7B1FA2</div>
+                            <div class="color-label">Primary</div>
+                        </div>
+                        <div>
+                            <div class="color-swatch color-secondary">#FF6B35</div>
+                            <div class="color-label">Secondary</div>
+                        </div>
+                    </div>
+                    <div class="color-row">
+                        <div>
+                            <div class="color-swatch color-success">#4CAF50</div>
+                            <div class="color-label">Success</div>
+                        </div>
+                        <div>
+                            <div class="color-swatch color-warning">#FFC107</div>
+                            <div class="color-label">Warning</div>
+                        </div>
+                        <div>
+                            <div class="color-swatch color-error">#E91E63</div>
+                            <div class="color-label">Error</div>
+                        </div>
+                    </div>
+                    <div class="color-row">
+                        <div>
+                            <div class="color-swatch color-neutral-50">#FAFAFA</div>
+                            <div class="color-label">Bg Light</div>
+                        </div>
+                        <div>
+                            <div class="color-swatch color-neutral-100">#F5F5F5</div>
+                            <div class="color-label">Bg</div>
+                        </div>
+                        <div>
+                            <div class="color-swatch color-neutral-500">#9E9E9E</div>
+                            <div class="color-label">Text</div>
+                        </div>
+                        <div>
+                            <div class="color-swatch color-neutral-900">#212121</div>
+                            <div class="color-label">Text Dark</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="component-showcase">
+                    <div class="component-title">UI Components</div>
+                    
+                    <div>
+                        <button class="button button-primary">Kampanyaları Gör</button>
+                        <button class="button button-secondary">İptal</button>
+                    </div>
+
+                    <div class="campaign-card">
+                        <span class="campaign-badge">ÖZEL</span>
+                        <div class="campaign-title">Nike Ayakkabı İndirimi</div>
+                        <div style="font-size: 0.85em; color: #666; margin-top: 4px;">500m yakında</div>
+                        <div class="campaign-discount">%30 İndirim</div>
+                    </div>
+
+                    <input type="text" class="input-field" placeholder="Marka ara...">
+                </div>
+
+                <div class="theme-description">
+                    <strong>Kişilik:</strong> Modern, yaratıcı, dikkat çekici<br>
+                    <strong>En İyi Kullanım:</strong> Genç hedef kitle, moda/teknoloji uygulamaları<br>
+                    <strong>Duygusal Etki:</strong> Yenilikçi, yaratıcı, özgün
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px; padding: 20px; background: white; border-radius: 12px;">
+            <h2 style="margin-bottom: 16px;">Hangi Tema Size Uygun?</h2>
+            <p style="color: #666; max-width: 600px; margin: 0 auto;">
+                Her tema farklı bir kişilik ve duygusal etki sunar. 
+                Hangi tema Close Deal'ın marka kişiliğine en uygun? 
+                Veya farklı temaların özelliklerini birleştirmek ister misiniz?
+            </p>
+        </div>
+    </div>
+</body>
+</html>
+

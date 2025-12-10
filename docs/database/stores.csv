@@ -1,0 +1,12 @@
+id,brandId,name,latitude,longitude,address,radius
+1-1,1,Teknosa Kadıköy,40.9900,29.0200,Kadıköy İstanbul,100.0
+1-2,1,Teknosa Beşiktaş,41.0420,29.0080,Beşiktaş İstanbul,100.0
+2-1,2,MediaMarkt Kadıköy,40.9920,29.0220,Kadıköy İstanbul,100.0
+2-2,2,MediaMarkt Şişli,41.0600,28.9870,Şişli İstanbul,100.0
+3-1,3,Migros Kadıköy,40.9920,29.0220,Kadıköy İstanbul,100.0
+3-2,3,Migros Beşiktaş,41.0400,29.0100,Beşiktaş İstanbul,100.0
+4-1,4,CarrefourSA Kadıköy,40.9900,29.0200,Kadıköy İstanbul,100.0
+4-2,4,CarrefourSA Şişli,41.0620,28.9850,Şişli İstanbul,100.0
+5-1,5,Zara Kadıköy,40.9880,29.0180,Kadıköy İstanbul,100.0
+5-2,5,Zara Nişantaşı,41.0500,28.9800,Nişantaşı İstanbul,100.0
+

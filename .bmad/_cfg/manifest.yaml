@@ -1,0 +1,10 @@
+installation:
+  version: 6.0.0-alpha.12
+  installDate: '2025-11-30T10:46:02.123Z'
+  lastUpdated: '2025-11-30T10:46:02.123Z'
+modules:
+  - core
+  - bmb
+  - bmm
+ides:
+  - cursor

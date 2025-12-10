@@ -1,0 +1,30 @@
+# BMAD BMM Configuration
+# This file contains project-level configuration for BMAD BMM workflows
+
+# Project Information
+project_name: "close_deal"
+project_description: "Konum tabanlı kampanya ve indirim bildirim uygulaması - Location-based campaign and discount notification mobile app"
+
+# User Information
+user_name: "Developer"
+user_skill_level: "intermediate"  # Options: beginner, intermediate, advanced, expert
+
+# Language Settings
+communication_language: "en"  # Language for agent communication
+document_output_language: "en"  # Language for generated documents
+
+# Output Configuration
+output_folder: "docs"
+sprint_artifacts: "docs/sprint-artifacts"
+
+# Project Type
+project_type: "mobile_app"  # Options: web_app, mobile_app, api, library, etc.
+framework: "flutter"
+language: "dart"
+
+# Project Level (determines workflow complexity)
+project_level: "standard"  # Options: simple, standard, complex, enterprise
+
+# Additional Metadata
+created_date: "2024-12-19"
+last_updated: "2024-12-19"

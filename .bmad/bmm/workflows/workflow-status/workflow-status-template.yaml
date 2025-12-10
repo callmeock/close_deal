@@ -1,0 +1,71 @@
+# BMAD BMM Workflow Status Template
+# This template is used by workflow-init to create the initial workflow status file
+
+# Workflow Status Tracking
+status:
+  initialized: true
+  initialized_date: "${date}"
+  current_phase: "init"
+  last_updated: "${date}"
+
+# Project Information
+project:
+  name: "${project_name}"
+  description: "${project_description}"
+  type: "${project_type}"
+  framework: "${framework}"
+  level: "${project_level}"
+
+# User Context
+user:
+  name: "${user_name}"
+  skill_level: "${user_skill_level}"
+  communication_language: "${communication_language}"
+  document_output_language: "${document_output_language}"
+
+# Workflow Phases
+phases:
+  - name: "init"
+    status: "completed"
+    completed_date: "${date}"
+    description: "Project initialization"
+  
+  - name: "discovery"
+    status: "pending"
+    description: "Product discovery and research"
+  
+  - name: "design"
+    status: "pending"
+    description: "UX/UI design and wireframing"
+  
+  - name: "planning"
+    status: "pending"
+    description: "Technical planning and architecture"
+  
+  - name: "development"
+    status: "pending"
+    description: "Feature development"
+  
+  - name: "testing"
+    status: "pending"
+    description: "Testing and quality assurance"
+  
+  - name: "deployment"
+    status: "pending"
+    description: "Deployment and release"
+
+# Current Workflow
+current_workflow: null
+current_workflow_status: null
+
+# Workflow History
+workflow_history: []
+
+# Next Steps
+next_steps:
+  - "Review project structure"
+  - "Determine project requirements"
+  - "Set up development workflow"
+
+# Notes
+notes: []
